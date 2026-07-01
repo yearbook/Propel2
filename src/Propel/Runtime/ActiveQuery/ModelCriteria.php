@@ -1945,25 +1945,31 @@ class ModelCriteria extends BaseModelCriteria
     /**
      * Code to execute before every UPDATE statement
      *
-     * @param array $values The associative array of columns and values for the update
+     * $values is an associative array of columns and values for a normal
+     * update(), or a Criteria when update() is called with one (as the
+     * generated ON DELETE SET NULL emulation does). The parameter is left
+     * untyped so both forms reach doUpdate(), which handles each — matching the
+     * untyped basePreUpdate() the QueryBuilder generates for behavior hooks.
+     *
+     * @param array|\Propel\Runtime\ActiveQuery\Criteria $values The associative array of columns and values for the update
      * @param \Propel\Runtime\Connection\ConnectionInterface $con The connection object used by the query
      * @param bool $forceIndividualSaves If false (default), the resulting call is a Criteria::doUpdate(), otherwise it is a series of save() calls on all the found objects
      *
      * @return int|null
      */
-    protected function basePreUpdate(array &$values, ConnectionInterface $con, bool $forceIndividualSaves = false): ?int
+    protected function basePreUpdate(&$values, ConnectionInterface $con, bool $forceIndividualSaves = false): ?int
     {
         return $this->preUpdate($values, $con, $forceIndividualSaves);
     }
 
     /**
-     * @param array $values
+     * @param array|\Propel\Runtime\ActiveQuery\Criteria $values
      * @param \Propel\Runtime\Connection\ConnectionInterface $con
      * @param bool $forceIndividualSaves
      *
      * @return int|null
      */
-    protected function preUpdate(array &$values, ConnectionInterface $con, bool $forceIndividualSaves = false): ?int
+    protected function preUpdate(&$values, ConnectionInterface $con, bool $forceIndividualSaves = false): ?int
     {
         return null;
     }
